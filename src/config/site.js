@@ -20,7 +20,7 @@ export const siteConfig = {
   },
   
   social: {
-    instagram: "https://www.facebook.com/share/1CzpGvNQHf/?mibextid=wwXIfr",
-    facebook: "https://www.instagram.com/lovebites167?igsh=MXJxMnp2ejNkODA2cA%3D%3D&utm_source=qr"
+    facebook: "https://www.facebook.com/share/1CzpGvNQHf/?mibextid=wwXIfr",
+    instagram: "https://www.instagram.com/lovebites167?igsh=MXJxMnp2ejNkODA2cA%3D%3D&utm_source=qr"
   }
 };

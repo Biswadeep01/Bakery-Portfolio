@@ -4,13 +4,11 @@ import { useRef } from "react";
 import { achievementsData } from "@/data/achievementsData";
 
 export default function Achievements() {
-  // Reference to the scrolling container
   const scrollRef = useRef(null);
 
   // Scroll logic for the buttons
   const scroll = (direction) => {
     if (scrollRef.current) {
-      // Calculates roughly the width of one card to snap beautifully
       const scrollAmount = scrollRef.current.clientWidth / 3 + 24; 
       
       scrollRef.current.scrollBy({

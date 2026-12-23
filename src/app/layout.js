@@ -1,9 +1,8 @@
 import "./globals.css";
-// We import Google Fonts via the Next.js optimization tool
 import { Playfair_Display, Lato } from 'next/font/google';
 import JsonLd from "@/components/JsonLd";
-import { siteConfig } from "@/config/site"; // Import site configuration for dynamic data
-import BootstrapClient from "@/components/BootstrapClient"; // We will create this next
+import { siteConfig } from "@/config/site";
+import BootstrapClient from "@/components/BootstrapClient"; 
 import { Suspense } from "react";
 import Loading from "./loading";
 
@@ -23,7 +22,7 @@ export const metadata = {
   metadataBase: new URL(siteConfig.url || "http://localhost:3000"), // Use dynamic siteConfig.url
   title: {
     default: `${siteConfig.name} | Best Bakery in ${siteConfig.contact.locality}`,
-    template: "%s | %s" // Use both site name and template
+    template: "%s | %{siteConfig.name}" // Use both site name and template
   },
   description: `Order premium custom cakes, bento cakes, and gift hampers in ${siteConfig.contact.locality} (Bardhaman), ${siteConfig.contact.state}. Freshly baked, organic ingredients, and home delivery available.`,
   keywords: [

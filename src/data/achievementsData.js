@@ -1,14 +1,14 @@
 export const achievementsData = [
   {
     id: 1,
-    year: "2024",
+    year: "2017",
     title: "The Grand Opening",
-    desc: "Sera's Oven officially opened its doors, bringing premium artisan bento cakes to the neighborhood.",
+    desc: "Layer Bites officially opened its doors, bringing premium artisan bento cakes to the neighborhood.",
     image: "/assets/placeholder.png",
   },
   {
     id: 2,
-    year: "2025",
+    year: "2020",
     title: "1,000th Milestone Order",
     desc: "We successfully baked and delivered our 1,000th custom cake, spreading smiles across the city.",
     image: "/assets/placeholder.png",
