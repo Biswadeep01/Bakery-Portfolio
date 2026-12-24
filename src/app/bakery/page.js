@@ -61,7 +61,6 @@ export default function CakesPage() {
         fetchCakeImages(under599Cakes)
       ]);
       
-      // Store them in the single object state
       setAllCakesData({
         bento: bento,
         premiumBento: premiumBento,

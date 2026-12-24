@@ -1,0 +1,88 @@
+.page { min-height: 100svh; }
+
+/* Change this URL to use a different banner */
+.backdrop {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100lvh; z-index: -1;
+  background: linear-gradient(rgba(43,1,6,.6), rgba(20,5,5,.8)),
+    url("/assets/categories/black-forest.jpg") center / cover no-repeat;
+}
+
+.hero { padding: 9rem 6vw 3rem; }
+
+.glass, .caption {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.3);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  color: #fcf8e8;
+}
+.glass {
+  width: min(560px, 100%); padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: 80px 16px; rotate: -1.5deg;
+  animation: rise .9s ease both;
+}
+.glass h1 { color: var(--accent-gold); font-size: clamp(2.8rem, 8vw, 5.5rem); }
+
+.grid {
+  display: grid; grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: 90px; grid-auto-flow: dense;
+  gap: 1.25rem; padding: 1rem 6vw 6rem;
+}
+
+/* Repeating asymmetric pattern */
+.tile {
+  position: relative; overflow: hidden; padding: 0; border: 0;
+  border-radius: 20px; background: rgba(255,255,255,.1); cursor: zoom-in;
+  grid-column: span 4; grid-row: span 3;
+  box-shadow: 0 18px 40px rgba(0,0,0,.35);
+  animation: rise .8s ease both;
+  transition: rotate .4s, scale .4s;
+}
+.tile:nth-child(7n+1) { grid-column: span 7; grid-row: span 5; border-radius: 90px 20px; }
+.tile:nth-child(7n+2) { grid-column: span 5; grid-row: span 3; }
+.tile:nth-child(7n+3) { grid-column: span 5; grid-row: span 4; border-radius: 20px 90px; }
+.tile:nth-child(7n+4) { grid-row: span 4; }
+.tile:nth-child(7n+5) { grid-column: span 3; grid-row: span 3; border-radius: 50%; }
+.tile:hover, .tile:focus-visible { rotate: -1.5deg; scale: 1.02; z-index: 1; }
+.tile:focus-visible { outline: 3px solid var(--accent-gold); }
+
+.tile img {
+  width: 100%; height: 100%; object-fit: cover;
+  animation: drift 12s ease-in-out infinite alternate;
+}
+.tile:nth-child(even) img { animation-delay: -6s; }
+
+.caption {
+  position: absolute; left: 12%; right: 12%; bottom: 14px;
+  padding: .4rem 1rem; border-radius: 99px; text-transform: capitalize;
+  background: rgba(30,5,5,.45);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  opacity: 0; translate: 0 12px; transition: .3s;
+}
+.tile:hover .caption, .tile:focus-visible .caption { opacity: 1; translate: 0; }
+
+.lightbox { border: 0; background: transparent; text-align: center; max-width: 92vw; }
+.lightbox::backdrop { background: rgba(20,3,5,.8); backdrop-filter: blur(10px); }
+.lightbox img { display: block; max-width: 100%; max-height: 80vh; border-radius: 20px; }
+.lightbox button {
+  margin-top: 1rem; padding: .5rem 1.5rem; border: 0; border-radius: 99px;
+  background: var(--accent-gold); color: var(--primary-red);
+}
+
+@keyframes rise { from { opacity: 0; translate: 0 50px; } }
+@keyframes drift { from { scale: 1; } to { scale: 1.12; } }
+
+@supports (animation-timeline: view()) {
+  .tile { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+}
+
+@media (max-width: 900px) {
+  .grid { grid-auto-rows: 70px; gap: .75rem; padding-inline: 4vw; }
+  .tile:nth-child(n) { grid-column: span 6; }
+  .tile:nth-child(7n+1) { grid-column: span 12; }
+  .caption { opacity: 1; translate: 0; font-size: .75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass, .tile, .tile img { animation: none; }
+  .tile, .caption { transition: none; }
+}

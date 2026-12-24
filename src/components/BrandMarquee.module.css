@@ -1,0 +1,186 @@
+/* Hero positioning */
+:global(.ghero.brand-marquee-hero) {
+  position: relative;
+  padding-bottom: clamp(6.5rem, 10vw, 8rem);
+}
+
+.marquee {
+  --marquee-duration: 34s;
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: clamp(68px, 8vw, 96px);
+  overflow: hidden;
+
+  border-top: 1px solid rgba(237, 205, 108, 0.4);
+  border-bottom: 1px solid rgba(237, 205, 108, 0.4);
+  background: rgba(55, 4, 12, 0.72);
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 5%,
+    #000 95%,
+    transparent
+  );
+
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 5%,
+    #000 95%,
+    transparent
+  );
+}
+
+/* Moving track */
+.track {
+  display: flex;
+  flex: 0 0 auto;
+  width: max-content;
+
+  animation: marquee-scroll
+    var(--marquee-duration) linear infinite;
+
+  will-change: transform;
+}
+
+/* Duplicate logo groups */
+.group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+
+  gap: clamp(2.5rem, 6vw, 6rem);
+  padding-inline: clamp(1.5rem, 3vw, 3rem);
+}
+
+/* Individual brand */
+.item {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+
+  gap: 0.7rem;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+/* LayerBites monogram placeholder */
+.logoMark {
+  display: grid;
+  flex: 0 0 auto;
+
+  width: clamp(34px, 3.2vw, 42px);
+  aspect-ratio: 1;
+
+  place-items: center;
+
+  border: 1px solid rgba(237, 205, 108, 0.95);
+  border-radius: 50%;
+
+  color: var(--accent-gold, #edcd6c);
+
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* LayerBites wordmark */
+.wordmark {
+  color: #fff8e9;
+
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: clamp(1.05rem, 1.7vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* Actual partner logo images */
+.logoImage {
+  display: block;
+  width: auto;
+
+  max-width: clamp(104px, 12vw, 160px);
+  height: clamp(30px, 4vw, 48px);
+
+  object-fit: contain;
+}
+
+/* Infinite animation */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Pause on hover */
+.marquee:hover .track,
+.marquee:focus-within .track {
+  animation-play-state: paused;
+}
+
+/* Tablet and mobile */
+@media (max-width: 768px) {
+  :global(.ghero.brand-marquee-hero) {
+    padding-bottom: 6.5rem;
+  }
+
+  .marquee {
+    height: 72px;
+    --marquee-duration: 28s;
+  }
+
+  .group {
+    gap: 2.5rem;
+    padding-inline: 1.25rem;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 420px) {
+  :global(.ghero.brand-marquee-hero) {
+    padding-bottom: 6rem;
+  }
+
+  .marquee {
+    height: 64px;
+    --marquee-duration: 25s;
+  }
+
+  .group {
+    gap: 2rem;
+  }
+
+  .item {
+    gap: 0.5rem;
+  }
+
+  .logoMark {
+    width: 30px;
+    font-size: 1rem;
+  }
+
+  .wordmark {
+    font-size: 1rem;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .group[aria-hidden="true"] {
+    display: none;
+  }
+}

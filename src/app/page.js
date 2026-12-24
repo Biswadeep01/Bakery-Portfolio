@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 
 // Components
-import Navbar from '@/components/Navbar'; 
+import Navbar from '@/components/Navbar';
 import WhatsAppBtn from '@/components/WhatsAppBtn';
 import ProductCard from '@/components/ProductCard';
 import About from '@/components/About';
@@ -13,9 +13,13 @@ import ProductDetailsModal from '@/components/ProductDetailsModal';
 import Testimonials from '@/components/Testimonials';
 import OrderModal from '@/components/OrderModal'; 
 import PromoPopup from '@/components/PromoPopup';
+import BrandMarquee from '@/components/BrandMarquee';
 
 // Data
 import { signatureCakes, merchandise } from '@/data/homeData'; // Import Data
+import { Hurricane } from "next/font/google";
+
+const hurricane = Hurricane({ weight: "400", subsets: ["latin"] });
 
 export default function Home() {
   const [viewProduct, setViewProduct] = useState(null); // For Details Modal
@@ -55,22 +59,31 @@ export default function Home() {
       <Navbar />
       
       {/* HERO SECTION */}
-      <header className="hero" id="home">
-        <div className="container reveal">
-          <h1 className="display-1">Baked with Love in Burdwan</h1>
-          <p className="lead mb-4 fs-4">Experience the taste of luxury in every bite.</p>
-          <a href="/bakery" className="btn btn-custom btn-lg">Order Now</a>
-        </div>
+      <div className="site-bg" aria-hidden="true" />
+
+      <header className="ghero brand-marquee-hero" id="home">
+        <div className="glass reveal">
+          <h1 className="display-4 fw-bold mb-3 text-white reveal">
+            Baked with Love in{" "}
+            <span className={`${hurricane.className} layers reveal`}>L A Y E R S</span>
+          </h1>
+          <p className="lead reveal">Experience the taste of luxury in every bite.</p>
+          <a href="/bakery" className="btn hero-btn btn-lg ">Order Now</a>
+        </div>        
+        <BrandMarquee />
       </header>
 
-      <About />
-
-      <section id="achievements" className="py-5 text-white reveal" style={{ backgroundColor: 'var(--primary-red)' }}>
+      <section id="achievements" className="py-5 text-white reveal">
         <div className="container">
           <Achievements />
         </div>
       </section>
 
+      <section id="about" className="py-5 text-white reveal">
+        <div className="container">
+          <About />
+        </div>
+      </section>
 
       {/* --- SIGNATURE CAKES --- */}
       <section id="special" className="section-padding bg-white">
@@ -101,7 +114,7 @@ export default function Home() {
       </section>
 
       {/* --- MERCHANDISE --- */}
-      <section id="merch" className="section-padding" style={{backgroundColor: '#fcf8e8'}}>
+      <section id="merch" className="section-padding">
         <div className="container">
             <div className="text-center mb-5 reveal">
                 <h2 className="display-5 fw-bold mb-4 text-red">Gift Hampers & Merch</h2>
@@ -120,7 +133,6 @@ export default function Home() {
                      weight={item.weight}      
                      servings={item.servings}
                      onViewDetails={() => setViewProduct(item)}
-                     // DATA FLOW: Merchandise details to Modal State
                      onOrder={() => setOrderProduct(formatForOrder(item))}
                    />
                 ))}
@@ -129,7 +141,11 @@ export default function Home() {
       </section>
 
       <Testimonials />
-      <Contact />
+      <section id="contact" className="py-5 text-white reveal">
+        <div className="container">
+          <Contact />
+        </div>
+      </section>
       <Footer />
       <WhatsAppBtn />
 

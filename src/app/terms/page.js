@@ -28,25 +28,26 @@ export default function TermsPage() {
   return (
     <main className="page-wrapper">
       <Navbar />
+      <div className="terms-bg" aria-hidden="true" />
       
       {/* --- HEADER --- */}
-      <section className="pt-5 mt-5 pb-4 text-center">
-        <div className="container pt-5 header-animate">
-            <h1 className="display-4 fw-bold text-red mb-3" style={{fontFamily: 'var(--font-heading)'}}>
+      <header className="pt-5 mt-5 pb-5 px-3 text-center">
+        <div className="terms-glass header-animate reveal">
+            <h1 className="display-4 fw-bold mb-3 reveal" style={{fontFamily: 'var(--font-heading)', color: '#edcd6c'}}>
                 Good to Know
             </h1>
-            <p className="lead text-muted mx-auto" style={{maxWidth: '600px'}}>
+            <p className="lead mb-0 mx-auto text-white reveal" style={{maxWidth: '600px'}}>
                 Everything you need to know about our artisan cakes, delivery process, and store policies.
             </p>
         </div>
-      </section>
+      </header>
 
       <div className="container pb-5">
         <div className="row justify-content-center">
             <div className="col-lg-8">
                 
                 {/* --- 1. CAKE DESCRIPTION & CARE --- */}
-                <div className="info-card border-0 shadow-sm p-4 p-md-5 mb-5 reveal bg-white">
+                <div className="info-card border-0 shadow-sm p-4 p-md-5 mb-5 reveal">
                     <div className="d-flex align-items-center mb-3">
                         <i className="fas fa-birthday-cake fs-3 text-gold me-3"></i>
                         <h3 className="mb-0 fw-bold text-red" style={{fontFamily: 'var(--font-heading)'}}>Our Cakes & Care</h3>
@@ -78,7 +79,7 @@ export default function TermsPage() {
                 </div>
 
                 {/* --- 2. DELIVERY INFORMATION --- */}
-                <div className="info-card border-0 shadow-sm p-4 p-md-5 mb-5 reveal bg-white">
+                <div className="info-card border-0 shadow-sm p-4 p-md-5 mb-5 reveal">
                     <div className="d-flex align-items-center mb-3">
                         <i className="fas fa-truck fs-3 text-gold me-3"></i>
                         <h3 className="mb-0 fw-bold text-red" style={{fontFamily: 'var(--font-heading)'}}>Delivery Information</h3>
@@ -118,7 +119,7 @@ export default function TermsPage() {
                 </div>
 
                 {/* --- 3. TERMS & CONDITIONS --- */}
-                <div className="info-card border-0 shadow-sm p-4 p-md-5 reveal bg-white mb-5">
+                <div className="info-card border-0 shadow-sm p-4 p-md-5 reveal mb-5">
                     <div className="d-flex align-items-center mb-4">
                         <i className="fas fa-file-contract fs-3 text-gold me-3"></i>
                         <h3 className="mb-0 fw-bold text-red" style={{fontFamily: 'var(--font-heading)'}}>Terms & Conditions</h3>
@@ -156,8 +157,27 @@ export default function TermsPage() {
       {/* --- PREMIUM CSS --- */}
       <style jsx>{`
         .page-wrapper {
-            background-color: #f9f5e8;
             min-height: 100vh;
+        }
+        .terms-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100lvh;
+            z-index: -1;
+            background: linear-gradient(rgba(71, 71, 71, 0.55), rgba(68, 68, 68, 0.75)),
+                url('/assets/banner2.jpg') center / cover no-repeat;
+        }
+        .terms-glass {
+            max-width: 720px;
+            margin: 3rem auto 0;
+            padding: 2rem 1.5rem;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 28px;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
         }
 
         /* Brand Colors */
@@ -178,6 +198,7 @@ export default function TermsPage() {
 
         /* Card Styling */
         .info-card {
+            background: rgba(255,255,255,0.94);
             border-radius: 20px;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
