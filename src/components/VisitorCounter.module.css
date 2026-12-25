@@ -1,0 +1,36 @@
+.counter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 38px;
+  padding: 0.45rem 0.9rem;
+  border: 2px solid rgb(237, 205, 108);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.82);
+  background: rgba(43, 1, 6, 0.28);
+  white-space: nowrap;
+}
+
+.counter > i {
+  color: var(--accent-gold, #edcd6c);
+  font-size: 0.9rem;
+}
+
+.label {
+  font-size: 0.82rem;
+  letter-spacing: 0.025em;
+}
+
+.value {
+  color: var(--accent-gold, #edcd6c);
+  font-size: 0.88rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 575.98px) {
+  .counter {
+    min-height: 36px;
+  }
+}

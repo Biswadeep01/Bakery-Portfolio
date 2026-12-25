@@ -49,8 +49,8 @@ export default function Navbar() {
     path === "/" ? href === (section === "home" ? "/" : `/#${section}`) : href === path;
 
   return (
-    <nav className={`navbar navbar-expand-lg fixed-top ${s.bar}`}>
-      <div className={`container ${s.pill} ${top && !open ? "" : s.solid}`}>
+    <nav className={`navbar navbar-expand-lg fixed-top ${s.bar} ${top && !open ? "" : s.scrolled}`}>
+      <div className="container">
         <Link className={`navbar-brand ${s.logo}`} href="/">
           <Image src="/assets/LOGO.jpg" alt="Layer Bites" width={50} height={50} />
         </Link>

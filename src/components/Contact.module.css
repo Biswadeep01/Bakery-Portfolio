@@ -4,7 +4,7 @@
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   box-shadow: 0 30px 60px rgba(43, 1, 6, .18);
 }
-.title { color: var(--primary-red); font-size: clamp(2rem, 5vw, 3.2rem); }
+.title { color: var(--primary-green); font-size: clamp(2rem, 5vw, 3.2rem); }
 
 .card :global(.form-control) {
   padding: .8rem 1.1rem; border-radius: 16px;

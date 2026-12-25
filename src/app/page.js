@@ -7,6 +7,7 @@ import WhatsAppBtn from '@/components/WhatsAppBtn';
 import ProductCard from '@/components/ProductCard';
 import About from '@/components/About';
 import Achievements from '@/components/Achievements';
+import Merch from '@/components/Merch';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import ProductDetailsModal from '@/components/ProductDetailsModal';
@@ -15,8 +16,7 @@ import OrderModal from '@/components/OrderModal';
 import PromoPopup from '@/components/PromoPopup';
 import BrandMarquee from '@/components/BrandMarquee';
 
-// Data
-import { signatureCakes, merchandise } from '@/data/homeData'; // Import Data
+import { signatureCakes } from '@/data/homeData';
 import { Hurricane } from "next/font/google";
 
 const hurricane = Hurricane({ weight: "400", subsets: ["latin"] });
@@ -25,7 +25,6 @@ export default function Home() {
   const [viewProduct, setViewProduct] = useState(null); // For Details Modal
   const [orderProduct, setOrderProduct] = useState(null); // For Order Form Modal
 
-  // Helper to normalize data for the order modal (since homeData and cakeData differ slightly)
   const formatForOrder = (item) => {
     return {
       name: item.title || item.name,
@@ -116,27 +115,10 @@ export default function Home() {
       {/* --- MERCHANDISE --- */}
       <section id="merch" className="section-padding">
         <div className="container">
-            <div className="text-center mb-5 reveal">
-                <h2 className="display-5 fw-bold mb-4 text-red">Gift Hampers & Merch</h2>
-                <div style={{height: '3px', width: '60px', background: 'var(--accent-gold)', margin: '10px auto'}}></div>
-            </div>
-
-            <div className="row g-4">
-                {merchandise.map((item) => (
-                   <ProductCard 
-                     key={item.id}
-                     title={item.title} 
-                     price={item.price} 
-                     desc={item.desc} 
-                     image={item.image}
-                     badge={item.badge}
-                     weight={item.weight}      
-                     servings={item.servings}
-                     onViewDetails={() => setViewProduct(item)}
-                     onOrder={() => setOrderProduct(formatForOrder(item))}
-                   />
-                ))}
-            </div>
+            <Merch
+              onViewDetails={setViewProduct}
+              onOrder={(item) => setOrderProduct(formatForOrder(item))}
+            />
         </div>
       </section>
 

@@ -1,0 +1,33 @@
+.head { text-align: center; margin-bottom: 2rem; }
+.head h2 { font-family: var(--font-heading); color: var(--deep-green); font-size: clamp(3.5rem, 5vw, 3rem); -webkit-text-stroke: 1px #fff; paint-order: stroke fill;}
+
+.track {
+  --gap: 24px;
+  display: flex; column-gap: var(--gap); overflow-x: auto;
+  scroll-snap-type: x mandatory; scrollbar-width: none; padding: 1rem 0;
+}
+.track::-webkit-scrollbar { display: none; }
+
+/* Three cards in view */
+.card {
+  flex: 0 0 calc((100% - 2 * var(--gap)) / 3); scroll-snap-align: start;
+  display: flex; flex-direction: column; gap: 1.2rem; margin: 0; padding: 2rem;
+  border-radius: 60px 18px; background: rgba(255, 255, 255, .85);
+  box-shadow: 0 8px 16px rgba(43, 1, 6, .08);
+}
+.card:nth-child(even) { border-radius: 18px 60px; }
+.stars { color: #d9a91f; letter-spacing: 3px; }
+.stars span { color: #ddd; }
+.card blockquote { flex: 1; margin: 0; color: #333; line-height: 1.7; }
+.card figcaption { display: flex; gap: .8rem; align-items: center; }
+.card img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+.card strong { display: block; color: var(--primary-red); }
+.card small { color: #777; }
+
+.pause {
+  display: block; margin: 1rem auto 0; padding: .4rem 1.2rem; border-radius: 99px;
+  border: 1px solid var(--primary-red); background: transparent; color: var(--primary-red);
+}
+
+@media (max-width: 991px) { .card { flex-basis: calc((100% - var(--gap)) / 2); } }
+@media (max-width: 600px) { .card { flex-basis: 100%; padding: 1.5rem; } }

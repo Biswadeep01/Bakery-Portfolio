@@ -66,7 +66,7 @@ export default function Achievements() {
         <div className={s.head}>
           <div>
             <span className={s.tag}>Our Journey</span>
-            <h2>Milestones &amp; Memories</h2>
+            <h2 className="display-5 fw-bold mb-2 reveal">Milestones &amp; Memories</h2>
           </div>
           <div className={s.arrows}>
             <button type="button" aria-label="Previous" onClick={() => scroll(-1)}>&#8592;</button>
